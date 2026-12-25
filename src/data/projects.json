@@ -1,6 +1,777 @@
 {
   "projects": [
     {
+      "apiBaseUrl": "https://my-renew-route-server.vercel.app",
+      "apiEndpoints": [
+        {
+          "auth": "public",
+          "description": "Server health check",
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "auth": "public",
+          "description": "Active waste categories with price per kg",
+          "method": "GET",
+          "path": "/api/categories"
+        },
+        {
+          "auth": "public",
+          "description": "Active service areas",
+          "method": "GET",
+          "path": "/api/areas"
+        },
+        {
+          "auth": "public",
+          "description": "Customer reviews with rating 4 or higher",
+          "method": "GET",
+          "path": "/api/reviews"
+        },
+        {
+          "auth": "jwt",
+          "description": "Active recycling centers",
+          "method": "GET",
+          "path": "/api/recycling-centers"
+        },
+        {
+          "auth": "jwt",
+          "description": "Logged-in user's profile (all roles)",
+          "method": "GET",
+          "path": "/api/profile"
+        },
+        {
+          "auth": "jwt",
+          "description": "Update name, phone and profile image",
+          "method": "PATCH",
+          "path": "/api/profile"
+        },
+        {
+          "auth": "jwt",
+          "description": "My notifications (latest 30)",
+          "method": "GET",
+          "path": "/api/notifications"
+        },
+        {
+          "auth": "jwt",
+          "description": "Mark a notification as read",
+          "method": "PATCH",
+          "path": "/api/notifications/:id/read"
+        },
+        {
+          "auth": "jwt",
+          "description": "Gemini AI assistant reply with live category prices",
+          "method": "POST",
+          "path": "/api/ai/chat"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "Submit a review with star rating",
+          "method": "POST",
+          "path": "/api/reviews"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "Create a multi-category pickup request with estimated fee",
+          "method": "POST",
+          "path": "/api/customer/requests"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "My requests (search, status filter, sort)",
+          "method": "GET",
+          "path": "/api/customer/requests"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "One own request with timeline",
+          "method": "GET",
+          "path": "/api/customer/requests/:id"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "Cancel own request before collection",
+          "method": "PATCH",
+          "path": "/api/customer/requests/:id/cancel"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "Customer dashboard statistics",
+          "method": "GET",
+          "path": "/api/customer/stats"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "Create an SSLCommerz payment session for a collected request",
+          "method": "POST",
+          "path": "/api/customer/payments/init"
+        },
+        {
+          "auth": "jwt (customer)",
+          "description": "My payment history",
+          "method": "GET",
+          "path": "/api/customer/payments"
+        },
+        {
+          "auth": "sslcommerz callback",
+          "description": "SSLCommerz success callback with server-side validation",
+          "method": "POST",
+          "path": "/api/payments/sslcommerz/success"
+        },
+        {
+          "auth": "sslcommerz callback",
+          "description": "SSLCommerz fail callback",
+          "method": "POST",
+          "path": "/api/payments/sslcommerz/fail"
+        },
+        {
+          "auth": "sslcommerz callback",
+          "description": "SSLCommerz cancel callback",
+          "method": "POST",
+          "path": "/api/payments/sslcommerz/cancel"
+        },
+        {
+          "auth": "sslcommerz callback",
+          "description": "SSLCommerz IPN with server-side validation",
+          "method": "POST",
+          "path": "/api/payments/sslcommerz/ipn"
+        },
+        {
+          "auth": "jwt (operator)",
+          "description": "Requests assigned to me (search, status filter)",
+          "method": "GET",
+          "path": "/api/operator/requests"
+        },
+        {
+          "auth": "jwt (operator)",
+          "description": "One assigned request",
+          "method": "GET",
+          "path": "/api/operator/requests/:id"
+        },
+        {
+          "auth": "jwt (operator)",
+          "description": "Confirm pickup date and time slot",
+          "method": "PATCH",
+          "path": "/api/operator/requests/:id/schedule"
+        },
+        {
+          "auth": "jwt (operator)",
+          "description": "Record actual weight and proof photo; server calculates the final fee",
+          "method": "PATCH",
+          "path": "/api/operator/requests/:id/collect"
+        },
+        {
+          "auth": "jwt (operator)",
+          "description": "Paid and completed requests waiting for recycling record",
+          "method": "GET",
+          "path": "/api/operator/recycling"
+        },
+        {
+          "auth": "jwt (operator)",
+          "description": "Record recyclable and non-recyclable weight; completes the request",
+          "method": "PATCH",
+          "path": "/api/operator/requests/:id/recycling"
+        },
+        {
+          "auth": "jwt (operator)",
+          "description": "Operator dashboard statistics",
+          "method": "GET",
+          "path": "/api/operator/stats"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Admin dashboard statistics with MongoDB aggregation",
+          "method": "GET",
+          "path": "/api/admin/stats"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "All categories including inactive",
+          "method": "GET",
+          "path": "/api/admin/categories"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Create a waste category",
+          "method": "POST",
+          "path": "/api/admin/categories"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Update or activate/deactivate a category",
+          "method": "PATCH",
+          "path": "/api/admin/categories/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Delete an unused category",
+          "method": "DELETE",
+          "path": "/api/admin/categories/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "All service areas including inactive",
+          "method": "GET",
+          "path": "/api/admin/areas"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Create a service area",
+          "method": "POST",
+          "path": "/api/admin/areas"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Update or activate/deactivate a service area",
+          "method": "PATCH",
+          "path": "/api/admin/areas/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Delete an unused service area",
+          "method": "DELETE",
+          "path": "/api/admin/areas/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "All operator accounts",
+          "method": "GET",
+          "path": "/api/admin/operators"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Create an operator account",
+          "method": "POST",
+          "path": "/api/admin/operators"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Update or activate/deactivate an operator",
+          "method": "PATCH",
+          "path": "/api/admin/operators/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Delete an operator with no collection records",
+          "method": "DELETE",
+          "path": "/api/admin/operators/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Operator details with statistics and assigned requests",
+          "method": "GET",
+          "path": "/api/admin/operators/:id/details"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "All recycling centers including inactive",
+          "method": "GET",
+          "path": "/api/admin/recycling-centers"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Create a recycling center",
+          "method": "POST",
+          "path": "/api/admin/recycling-centers"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Update or activate/deactivate a recycling center",
+          "method": "PATCH",
+          "path": "/api/admin/recycling-centers/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Delete an unused recycling center",
+          "method": "DELETE",
+          "path": "/api/admin/recycling-centers/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "All requests (search, status and payment filters)",
+          "method": "GET",
+          "path": "/api/admin/requests"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "One request with full details",
+          "method": "GET",
+          "path": "/api/admin/requests/:id"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Approve and assign an operator, or reassign",
+          "method": "PATCH",
+          "path": "/api/admin/requests/:id/approve"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Reject a request with a reason",
+          "method": "PATCH",
+          "path": "/api/admin/requests/:id/reject"
+        },
+        {
+          "auth": "jwt (admin)",
+          "description": "Cancel a request before collection",
+          "method": "PATCH",
+          "path": "/api/admin/requests/:id/cancel"
+        }
+      ],
+      "architecture": {
+        "authFlow": [
+          "User registers or logs in with Better Auth (email/password or Google); public registration always creates a Customer",
+          "Client requests a JWT from Better Auth and sends it as Authorization: Bearer <token>",
+          "Server verifies the token via the client JWKS endpoint (jose createRemoteJWKSet + jwtVerify)",
+          "Server loads the user by the token subject, checks role and active status, and uses the verified user ID for all ownership checks",
+          "Admin creates Operator accounts through the Better Auth sign-up endpoint, then sets the role to operator in MongoDB"
+        ],
+        "pattern": "Separate client and server repositories"
+      },
+      "author": {
+        "email": "parthomukherjee582@gmail.com",
+        "github": "https://github.com/Partho-Mukherjee2003",
+        "name": "Partho Mukherjee"
+      },
+      "clientRepo": "https://github.com/Partho-Mukherjee2003/my-renew-route-app",
+      "dataModels": {
+        "categories": [
+          "_id",
+          "name",
+          "description",
+          "image",
+          "pricePerKg",
+          "acceptedExamples",
+          "isActive",
+          "createdAt"
+        ],
+        "collectionRequests": [
+          "_id",
+          "requestNumber",
+          "customerId",
+          "customerName",
+          "customerEmail",
+          "customerPhone",
+          "items [{ categoryId, categoryName, categoryImage, pricePerKg, estimatedKg, actualKg, recyclableKg, nonRecyclableKg, description, image, recyclingStatus }]",
+          "pickupAddress",
+          "areaId",
+          "areaName",
+          "preferredDate",
+          "preferredTimeSlot",
+          "instructions",
+          "status (REQUESTED | APPROVED | SCHEDULED | COLLECTED | AWAITING_PAYMENT | PAID | COMPLETED | REJECTED | CANCELLED)",
+          "paymentStatus (UNPAID | PENDING | PAID | FAILED)",
+          "estimatedFee",
+          "finalFee",
+          "operatorId",
+          "operatorName",
+          "scheduledDate",
+          "scheduledTimeSlot",
+          "collectedAt",
+          "collectionProofImage",
+          "operatorNotes",
+          "rejectionReason",
+          "recyclingCenterId",
+          "recyclingCenterName",
+          "processingNotes",
+          "timeline [{ status, note, at }]",
+          "createdAt"
+        ],
+        "notifications": [
+          "_id",
+          "userId",
+          "title",
+          "message",
+          "requestId",
+          "isRead",
+          "createdAt"
+        ],
+        "payments": [
+          "_id",
+          "requestId",
+          "requestNumber",
+          "customerId",
+          "customerName",
+          "customerEmail",
+          "transactionId",
+          "validationId",
+          "amount",
+          "currency",
+          "method",
+          "status (PENDING | PAID | FAILED | CANCELLED)",
+          "gatewayResponse",
+          "createdAt"
+        ],
+        "recyclingCenters": [
+          "_id",
+          "name",
+          "address",
+          "areaName",
+          "isActive",
+          "createdAt"
+        ],
+        "reviews": [
+          "_id",
+          "userId",
+          "name",
+          "email",
+          "image",
+          "area",
+          "rating",
+          "message",
+          "createdAt"
+        ],
+        "serviceAreas": [
+          "_id",
+          "name",
+          "city",
+          "description",
+          "isActive",
+          "createdAt"
+        ],
+        "user": [
+          "_id",
+          "name",
+          "email",
+          "image",
+          "phone",
+          "role (customer | operator | admin)",
+          "isActive"
+        ]
+      },
+      "deploymentNotes": [
+        "Add all environment variables in Vercel with production URLs (client and server projects)",
+        "Add Google OAuth redirect URI: https://my-renew-route-app.vercel.app/api/auth/callback/google",
+        "Allow Vercel network access in MongoDB Atlas (0.0.0.0/0)",
+        "Client and server MONGODB_URI must be exactly the same value, otherwise dashboards fail with Invalid or expired token",
+        "Server CLIENT_URL must exactly match the client URL with no trailing slash (JWT JWKS verification depends on it)",
+        "Server auto-reconnects to MongoDB before every request, so a slept serverless instance recovers by itself",
+        "Redeploy both projects after changing any environment variable"
+      ],
+      "environmentVariables": {
+        "client": [
+          "MONGODB_URI",
+          "BETTER_AUTH_SECRET",
+          "BETTER_AUTH_URL",
+          "GOOGLE_CLIENT_ID",
+          "GOOGLE_CLIENT_SECRET",
+          "NEXT_PUBLIC_API_URL",
+          "NEXT_PUBLIC_IMGBB_API_KEY"
+        ],
+        "server": [
+          "PORT",
+          "MONGODB_URI",
+          "CLIENT_URL",
+          "SERVER_URL",
+          "SSLCOMMERZ_STORE_ID",
+          "SSLCOMMERZ_STORE_PASSWD",
+          "SSLCOMMERZ_BASE_URL",
+          "GEMINI_API_KEY",
+          "GEMINI_MODEL"
+        ]
+      },
+      "features": [
+        "Secure authentication with Better Auth (email/password and Google login)",
+        "Role-based access for Customer, Operator and Admin with separate dashboards",
+        "Public registration creates Customer accounts only; only Admin can create Operator accounts",
+        "JWT-protected API verified against the Better Auth JWKS endpoint (jose)",
+        "Server-side role and ownership verification (verifyToken + requireAdmin / requireOperator / requireCustomer middleware, 401/403)",
+        "Deactivated accounts are blocked from the API (403)",
+        "Role-based redirect to the correct dashboard after login; wrong-role pages show Access Denied",
+        "Home page with Hero, dynamic Waste Categories with price per kg from MongoDB, Why Choose Us, How It Works, Recycling Awareness, FAQ and customer Reviews",
+        "Services and Waste Categories pages are fully database-driven with search, sort and a details modal",
+        "Customer pickup request: multiple waste categories in one request with estimated kg, description and photo upload (ImgBB), pickup address, active service area, preferred date and time slot, instructions, live estimated fee and a review step before submit",
+        "Unique request number (RR-XXXXXXXX) generated for every pickup request",
+        "Full request workflow: REQUESTED → APPROVED → SCHEDULED → COLLECTED → AWAITING_PAYMENT → PAID → COMPLETED, with REJECTED and CANCELLED alternatives and a status timeline on every request",
+        "Customer dashboard: overview stats, recent requests, status overview, My Requests with search/filter/sort/details, cancel before collection, Payments history, Profile view and update",
+        "Admin dashboard: platform stats with Recharts charts, Categories / Service Areas / Recycling Centers CRUD with search, filter, sort, pagination, details and activate/deactivate",
+        "Admin operator management: create operator accounts, view operator details with statistics and assigned requests, update, activate/deactivate",
+        "Delete protection: a category, area, operator or recycling center that is already used in requests cannot be deleted, only deactivated",
+        "Admin request management: search, status and payment filters, details, Approve & Assign operator, reassign, Reject with reason, Cancel before collection",
+        "Operator dashboard: assigned requests only, overview stats and charts, request details, schedule confirmation, collection recording with actual weight per category and proof photo upload",
+        "Final fee calculated on the server: sum of actual kg multiplied by the saved price per kg for every category",
+        "SSLCommerz online payment: server-created session, success/fail/cancel callbacks, IPN, server-side validation of amount and transaction ID, duplicate payment prevention and retry after failure",
+        "Operator recycling record after payment: recyclable kg + non-recyclable kg must equal the actual collected kg, optional active recycling center, request completes when recycling is recorded",
+        "Gemini AI chatbot through a protected backend endpoint with a system instruction, loading and error states, multi-message conversation and live category prices; it never invents records or statistics",
+        "MongoDB notifications with a notification bell for customers, operators and admins on every workflow step",
+        "Dynamic customer reviews: submit a review with star rating, only 4-star and 5-star reviews are shown on the home page",
+        "MongoDB aggregation statistics: waste by category, recyclable totals, monthly requests, monthly revenue, area-wise statistics, recycling center performance and request status distribution",
+        "Dark/light theme toggle, loading states, custom 404 page and Access Denied page",
+        "Toast notifications for login, logout, registration and main dashboard actions (React Toastify, no alert())",
+        "Fully responsive design (mobile, tablet, desktop)",
+        "Password validation (min 8 chars)"
+      ],
+      "futureImprovements": [
+        "Add a pickup location map with operator route view",
+        "Add SMS notification when the operator is on the way",
+        "Add a customer rewards system based on total recycled weight"
+      ],
+      "id": "renewRoute",
+      "images": [
+        "/Pictures/renewRoute/p6-profile.png",
+        "/Pictures/renewRoute/p6-1.png",
+        "/Pictures/renewRoute/p6-2.png",
+        "/Pictures/renewRoute/p6-3.png",
+        "/Pictures/renewRoute/p6-4.png",
+        "/Pictures/renewRoute/p6-5.png",
+        "/Pictures/renewRoute/p6-6.png",
+        "/Pictures/renewRoute/p6-7.png",
+        "/Pictures/renewRoute/p6-8.png",
+        "/Pictures/renewRoute/p6-9.png",
+        "/Pictures/renewRoute/p6-10.png",
+        "/Pictures/renewRoute/p6-11.png",
+        "/Pictures/renewRoute/p6-12.png"
+      ],
+      "keyTechnologies": [
+        "Express.js",
+        "Node.js",
+        "Next.js (App Router)",
+        "MongoDB Atlas",
+        "Mongoose",
+        "Better Auth",
+        "TypeScript",
+        "Tailwind CSS",
+        "DaisyUI",
+        "Framer Motion",
+        "JWT (jose)",
+        "SSLCommerz",
+        "Google Gemini AI",
+        "Recharts",
+        "React Toastify",
+        "Lucide React",
+        "imgbb API",
+        "Vercel"
+      ],
+      "liveLink": "https://my-renew-route-app.vercel.app/",
+      "localUrls": {
+        "client": "http://localhost:3000",
+        "server": "http://localhost:5000"
+      },
+      "name": "RenewRoute",
+      "pages": [
+        {
+          "access": "public",
+          "name": "Home",
+          "route": "/"
+        },
+        {
+          "access": "public",
+          "name": "Services",
+          "route": "/services"
+        },
+        {
+          "access": "public",
+          "name": "Waste Categories",
+          "route": "/waste-categories"
+        },
+        {
+          "access": "public",
+          "name": "About Us",
+          "route": "/about"
+        },
+        {
+          "access": "public",
+          "name": "Privacy Policy",
+          "route": "/privacy"
+        },
+        {
+          "access": "public",
+          "name": "Terms",
+          "route": "/terms"
+        },
+        {
+          "access": "public",
+          "name": "Login",
+          "route": "/login"
+        },
+        {
+          "access": "public",
+          "name": "Register",
+          "route": "/register"
+        },
+        {
+          "access": "private (customer)",
+          "name": "Customer Dashboard",
+          "route": "/dashboard"
+        },
+        {
+          "access": "private (customer)",
+          "name": "Request Pickup",
+          "route": "/dashboard/request-pickup"
+        },
+        {
+          "access": "private (customer)",
+          "name": "My Requests",
+          "route": "/dashboard/my-requests"
+        },
+        {
+          "access": "private (customer)",
+          "name": "Request Details",
+          "route": "/dashboard/my-requests/[id]"
+        },
+        {
+          "access": "private (customer)",
+          "name": "Payments",
+          "route": "/dashboard/payments"
+        },
+        {
+          "access": "private (customer)",
+          "name": "Customer Profile",
+          "route": "/dashboard/profile"
+        },
+        {
+          "access": "private (operator)",
+          "name": "Operator Dashboard",
+          "route": "/operator/dashboard"
+        },
+        {
+          "access": "private (operator)",
+          "name": "Assigned Requests",
+          "route": "/operator/requests"
+        },
+        {
+          "access": "private (operator)",
+          "name": "Assigned Request Details",
+          "route": "/operator/requests/[id]"
+        },
+        {
+          "access": "private (operator)",
+          "name": "Recycling",
+          "route": "/operator/recycling"
+        },
+        {
+          "access": "private (operator)",
+          "name": "Operator Profile",
+          "route": "/operator/profile"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Admin Dashboard",
+          "route": "/admin/dashboard"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Manage Categories",
+          "route": "/admin/categories"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Manage Operators",
+          "route": "/admin/operators"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Operator Details",
+          "route": "/admin/operators/[id]"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Manage Service Areas",
+          "route": "/admin/areas"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Manage Recycling Centers",
+          "route": "/admin/recycling-centers"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Collection Requests",
+          "route": "/admin/requests"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Admin Request Details",
+          "route": "/admin/requests/[id]"
+        },
+        {
+          "access": "private (admin)",
+          "name": "Admin Profile",
+          "route": "/admin/profile"
+        },
+        {
+          "access": "public",
+          "name": "404 Not Found",
+          "route": "*"
+        }
+      ],
+      "prerequisites": [
+        "Node.js 20 or newer",
+        "MongoDB Atlas cluster",
+        "Google OAuth client",
+        "imgbb API key",
+        "SSLCommerz store (sandbox or live)",
+        "Google Gemini API key",
+        "RenewRoute server running locally or deployed"
+      ],
+      "scripts": {
+        "client": {
+          "build": "Create a production build",
+          "dev": "Start the development server",
+          "lint": "Run ESLint",
+          "start": "Run the production build"
+        },
+        "server": {
+          "start": "node index.js"
+        }
+      },
+      "serverLiveLink": "https://my-renew-route-server.vercel.app/",
+      "serverRepo": "https://github.com/Partho-Mukherjee2003/my-renew-route-server",
+      "shortDescription": "RenewRoute is a full-stack smart waste collection and recycling platform for Dhaka. Customers request waste pickups by category with estimated weight, admins approve requests and assign operators, and operators confirm the schedule, collect the waste, record the actual weight and complete the recycling record. The final amount is calculated on the server from actual weight multiplied by the price per kilogram, customers pay online through SSLCommerz, and a Gemini AI assistant answers waste and recycling questions. It has role-based dashboards for Customer, Operator and Admin, MongoDB notifications, aggregation-based statistics with charts, and a JWT-secured API verified against the Better Auth JWKS endpoint.",
+      "status": "Live / Deployed",
+      "statusCodes": {
+        "200/201": "Success / created",
+        "400": "Invalid data, duplicate name, used record delete attempt, or action not allowed in the current status",
+        "401": "Missing, invalid or expired token",
+        "403": "Forbidden: wrong role or deactivated account",
+        "404": "Record not found",
+        "500": "Server error"
+      },
+      "tagline": "Your waste, collected. Your city, cleaner.",
+      "techStack": {
+        "backend": {
+          "authVerification": "jose (JWT + remote JWKS)",
+          "database": "MongoDB Atlas (Mongoose)",
+          "framework": "Express.js",
+          "other": [
+            "cors",
+            "dotenv",
+            "nodemon (dev)"
+          ],
+          "runtime": "Node.js 20+"
+        },
+        "database": {
+          "collections": [
+            "categories",
+            "serviceareas",
+            "collectionrequests",
+            "payments",
+            "notifications",
+            "recyclingcenters",
+            "reviews",
+            "user (Better Auth)"
+          ],
+          "name": "RenewRoute"
+        },
+        "deployment": {
+          "client": "Vercel",
+          "server": "Vercel"
+        },
+        "frontend": {
+          "authentication": "Better Auth (MongoDB adapter, JWT plugin)",
+          "framework": "Next.js (App Router)",
+          "icons": [
+            "Lucide React"
+          ],
+          "imageUpload": "imgbb API",
+          "language": "TypeScript",
+          "notifications": "React Toastify",
+          "slider": "Custom reviews carousel (Framer Motion animations)",
+          "styling": "Tailwind CSS + DaisyUI",
+          "uiComponents": "Custom reusable components (Tailwind CSS + Framer Motion)"
+        }
+      },
+      "type": "Full-stack web application"
+    },
+    {
       "id": "wedPlan",
       "name": "WedPlan",
       "tagline": "Plan your dream wedding beautifully & easily.",
@@ -424,8 +1195,7 @@
         "Allow vendors to edit their business name from the profile page",
         "Add the optional profile image upload field on the Sign Up page"
       ]
-    }
-,
+    },
     {
       "id": "pizzaDot",
       "name": "Pizza Dot",
@@ -908,8 +1678,7 @@
         "Move the low-stock alert cron to a scheduled external service so it runs on serverless",
         "Add a delivery tracking map on the My Orders page"
       ]
-    }
-,
+    },
     {
       "apiBaseUrl": "https://booknook-server-site.vercel.app",
       "apiEndpoints": [
@@ -1239,8 +2008,7 @@
         }
       },
       "type": "Full-stack web application"
-    }
-,
+    },
     {
       "author": {
         "email": "parthomukherjee582@gmail.com",
@@ -1510,7 +2278,5 @@
       },
       "type": "Front-end web application (API-driven)"
     }
-
-
   ]
 }
