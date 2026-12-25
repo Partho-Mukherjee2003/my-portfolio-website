@@ -4,6 +4,7 @@ import { motion, MotionConfig, type Variants } from "framer-motion";
 import type { IconType } from "react-icons";
 import {
   FaFacebookF,
+  FaGithub,
   FaLinkedinIn,
   FaPhoneAlt,
   FaWhatsapp,
@@ -11,10 +12,7 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 
-/* -------------------------------------------------------------------------- */
-/*  Data: edit these arrays to change contact details or social links          */
-/* -------------------------------------------------------------------------- */
-
+// Contact and social links
 type LinkItem = { name: string; href: string; Icon: IconType };
 
 const CONTACTS: LinkItem[] = [
@@ -28,6 +26,11 @@ const CONTACTS: LinkItem[] = [
 ];
 
 const SOCIALS: LinkItem[] = [
+  {
+    name: "GitHub",
+    href: "https://github.com/Partho-Mukherjee2003",
+    Icon: FaGithub,
+  },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/partho-mukherjee2005",
@@ -45,11 +48,6 @@ const SOCIALS: LinkItem[] = [
   },
 ];
 
-/* -------------------------------------------------------------------------- */
-/*  Scroll-reveal animation variants                                           */
-/* -------------------------------------------------------------------------- */
-
-// The wrapper only staggers its children; each child fades up
 const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.1 } },
@@ -60,12 +58,7 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
-/* -------------------------------------------------------------------------- */
-/*  Icon link                                                                  */
-/* -------------------------------------------------------------------------- */
-
 function IconLink({ name, href, Icon }: LinkItem) {
-  // mailto: and tel: open the user's apps; everything else opens in a new tab
   const isExternal = href.startsWith("http");
 
   return (
@@ -73,43 +66,38 @@ function IconLink({ name, href, Icon }: LinkItem) {
       href={href}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
       aria-label={name}
-      className="group flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#111827] text-sm text-[#D1D5DB] transition-all duration-300 hover:border-[#00E5FF]/60 hover:text-[#00E5FF] hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+      title={name}
+      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--heading-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
     >
-      <Icon
-        aria-hidden="true"
-        className="transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.9)]"
-      />
+      <Icon aria-hidden="true" />
     </a>
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Footer                                                                     */
-/* -------------------------------------------------------------------------- */
-
 const Footer = () => {
   return (
-    // reducedMotion="user" turns off movement for users who ask for less motion
     <MotionConfig reducedMotion="user">
-      <footer className="border-t border-white/5 bg-[#0B0F19]">
+      <footer className="border-t border-[var(--border)] bg-[var(--bg)] transition-colors duration-200">
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
-          className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 lg:px-8"
+          className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8"
         >
-          {/* Stacked + centered on mobile, one row from md up */}
-          <div className="flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
+          <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
             {/* Brand */}
             <motion.div variants={fadeUp}>
-              <p className="bg-gradient-to-r from-[#3B82F6] to-[#00E5FF] bg-clip-text text-lg font-bold tracking-tight text-transparent">
+              <p className="text-lg font-bold tracking-tight text-[var(--text)]">
                 Partho Mukherjee
+                <span className="text-[var(--accent)]">.</span>
               </p>
-              <p className="text-xs text-[#D1D5DB]">Full Stack Web Developer</p>
+              <p className="mt-0.5 text-xs text-[var(--muted)]">
+                Full Stack Web Developer
+              </p>
             </motion.div>
 
-            {/* Contact + social icons */}
+            {/* Contact and social icons */}
             <motion.ul
               variants={fadeUp}
               aria-label="Contact and social links"
@@ -121,8 +109,10 @@ const Footer = () => {
                 </li>
               ))}
 
-              {/* Thin divider between contact and social icons */}
-              <li aria-hidden="true" className="mx-1 h-5 w-px bg-white/10" />
+              <li
+                aria-hidden="true"
+                className="mx-1 h-5 w-px bg-[var(--border)]"
+              />
 
               {SOCIALS.map((item) => (
                 <li key={item.name}>
@@ -132,12 +122,12 @@ const Footer = () => {
             </motion.ul>
           </div>
 
-          {/* Copyright bar */}
+          {/* Copyright */}
           <motion.div
             variants={fadeUp}
-            className="mt-4 border-t border-white/10 py-3 text-center"
+            className="mt-5 border-t border-[var(--border)] py-4 text-center"
           >
-            <p className="text-xs text-[#D1D5DB]">
+            <p className="text-xs text-[var(--muted)]">
               © 2026 Partho Mukherjee. All rights reserved.
             </p>
           </motion.div>

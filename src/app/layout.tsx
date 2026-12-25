@@ -6,6 +6,7 @@ import Footer from "./Components/Footer";
 import PageNavigation from './Components/Navigation'
 import { Suspense } from "react";
 import NavSkeleton from "./Components/NavSkeleton";
+import IntroLoader from "./Components/IntroLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,7 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-[#0B0F19]">
-        <Suspense fallback={<NavSkeleton/>}>
+        <IntroLoader />
+        <Suspense fallback={<NavSkeleton />}>
           <NavBar />
           <main className="flex-1">{children}</main>
           <PageNavigation />

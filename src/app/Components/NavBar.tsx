@@ -1,163 +1,237 @@
 "use client";
 
-import  { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { FiMoon, FiSun } from "react-icons/fi";
 
-/**
- * Navigation items.
- * Fill in each `href` later (e.g. '/skills'). Until then they stay empty.
- */
-const NAV_LINKS = [
-  { label: "Projects", href: "/projects" },
-  { label: "Skills", href: "/skill" },
-  { label: "Contact", href: "/contract" },
-  { label: "Education", href: "/education" },
-  { label: "About Me", href: "/about" },
-];
+type Theme = "light" | "dark";
+
+const subscribeToTheme = (onStoreChange: () => void) => {
+  window.addEventListener("portfolio-theme-change", onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+
+  return () => {
+    window.removeEventListener("portfolio-theme-change", onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
+};
+
+const getSavedTheme = (): Theme =>
+  localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light";
+
+const getServerTheme = (): Theme => "light";
 
 const NavBar = () => {
-  const pathname = usePathname();
-
-  // Mobile menu open/closed
   const [isOpen, setIsOpen] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getSavedTheme,
+    getServerTheme,
+  );
 
-  // Fallback active link, used while hrefs are still empty
-  const [activeLabel, setActiveLabel] = useState<string>("");
+  const isDark = theme === "dark";
 
-  /**
-   * A link is active when:
-   *  - it has an href, and the current route matches it, or
-   *  - it has no href yet, and it was the last link clicked.
-   */
-  const isActive = (link: { label: string; href: string }) =>
-    link.href ? pathname === link.href : activeLabel === link.label;
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [theme, isDark]);
 
-  const handleNavigate = (label: string) => {
-    setActiveLabel(label);
-    setIsOpen(false); // close the mobile menu after choosing a link
-  };
-
-  // Close the mobile menu with the Escape key
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
     };
+
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const toggleTheme = () => {
+    const nextTheme: Theme = isDark ? "light" : "dark";
+
+    localStorage.setItem("portfolio-theme", nextTheme);
+    window.dispatchEvent(new Event("portfolio-theme-change"));
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#0B0F19]/90 backdrop-blur">
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur transition-colors duration-200 ${
+        isDark
+          ? "border-white/10 bg-[#222629]/90"
+          : "border-[#373067]/10 bg-[#F7F1E7]/90"
+      }`}
+    >
       <nav
         aria-label="Main navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        {/* ---------- Logo ---------- */}
+        {/* Logo */}
         <Link
           href="/"
-          onClick={() => setActiveLabel("")}
-          className="cursor-pointer rounded text-2xl font-semibold tracking-tight text-[#F3F4F6] transition-colors duration-200 hover:text-[#3B82F6]  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+          onClick={() => setIsOpen(false)}
+          className={`cursor-pointer rounded text-2xl font-semibold tracking-tight transition-colors duration-200 ${
+            isDark ? "text-[#F7F3EA]" : "text-[#373067]"
+          }`}
         >
           Partho
-          <span className="text-[#3B82F6]">.</span>
+          <span className={isDark ? "text-[#247DFF]" : "text-[#F1C84D]"}>
+            .
+          </span>
         </Link>
 
-        {/* ---------- Desktop links (lg and up) ---------- */}
-        <ul className="hidden items-center gap-10 lg:flex">
-          {NAV_LINKS.map((link) => {
-            const active = isActive(link);
-            return (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  onClick={() => handleNavigate(link.label)}
-                  aria-current={active ? "page" : undefined}
-                  className={`group relative cursor-pointer py-1 text-[15px] font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6] ${
-                    active
-                      ? "text-[#3B82F6]"
-                      : "text-[#D1D5DB] hover:text-[#3B82F6]"
-                  }`}
-                >
-                  {link.label}
+        <div className="flex items-center gap-3 sm:gap-5">
+          {/* Desktop buttons */}
+          <div className="hidden items-center gap-8 lg:flex">
+            <Link
+              href="/about"
+              className={`group relative cursor-pointer py-1 text-[15px] font-medium transition-colors duration-200 ${
+                isDark
+                  ? "text-[#F7F3EA] hover:text-[#247DFF]"
+                  : "text-[#373067]"
+              }`}
+            >
+              About
+              <span
+                aria-hidden="true"
+                className={`absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+                  isDark ? "bg-[#247DFF]" : "bg-[#F1C84D]"
+                }`}
+              />
+            </Link>
 
-                  {/* Underline: slides in from the left on hover, stays on when active */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -bottom-0.5 left-0 h-0.5 w-full origin-left bg-[#3B82F6] transition-transform duration-300 ease-out motion-reduce:transition-none ${
-                      active
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+            <Link
+              href="/#projects"
+              className={`group relative cursor-pointer py-1 text-[15px] font-medium transition-colors duration-200 ${
+                isDark
+                  ? "text-[#F7F3EA] hover:text-[#247DFF]"
+                  : "text-[#373067]"
+              }`}
+            >
+              Projects
+              <span
+                aria-hidden="true"
+                className={`absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+                  isDark ? "bg-[#247DFF]" : "bg-[#F1C84D]"
+                }`}
+              />
+            </Link>
 
-        {/* ---------- Hamburger button (below lg) ---------- */}
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-[#F3F4F6] transition-colors duration-200 hover:text-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] lg:hidden"
-        >
-          {/* Three bars that morph into an X */}
-          <span
-            aria-hidden="true"
-            className={`absolute h-0.5 w-6 rounded bg-current transition-all duration-300 motion-reduce:transition-none ${
-              isOpen ? "rotate-45" : "-translate-y-2"
+            <a
+              href="/Pictures/Partho_Mukherjee_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className={`cursor-pointer rounded-full px-5 py-2 text-[15px] font-medium transition-opacity duration-200 hover:opacity-90 ${
+                isDark
+                  ? "bg-[#247DFF] text-white"
+                  : "bg-[#F1C84D] text-[#373067]"
+              }`}
+            >
+              Resume
+            </a>
+          </div>
+
+          {/* Theme toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 ${
+              isDark
+                ? "border-white/15 text-[#F7F3EA] hover:bg-white/5"
+                : "border-[#373067]/20 text-[#373067] hover:bg-[#373067]/5"
             }`}
-          />
-          <span
-            aria-hidden="true"
-            className={`absolute h-0.5 w-6 rounded bg-current transition-all duration-300 motion-reduce:transition-none ${
-              isOpen ? "opacity-0" : "opacity-100"
+          >
+            {isDark ? <FiSun size={18} /> : <FiMoon size={18} />}
+          </button>
+
+          {/* Hamburger button */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className={`relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-md transition-colors duration-200 lg:hidden ${
+              isDark ? "text-[#F7F3EA]" : "text-[#373067]"
             }`}
-          />
-          <span
-            aria-hidden="true"
-            className={`absolute h-0.5 w-6 rounded bg-current transition-all duration-300 motion-reduce:transition-none ${
-              isOpen ? "-rotate-45" : "translate-y-2"
-            }`}
-          />
-        </button>
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute h-0.5 w-6 rounded bg-current transition-all duration-300 ${
+                isOpen ? "rotate-45" : "-translate-y-2"
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`absolute h-0.5 w-6 rounded bg-current transition-all duration-300 ${
+                isOpen ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`absolute h-0.5 w-6 rounded bg-current transition-all duration-300 ${
+                isOpen ? "-rotate-45" : "translate-y-2"
+              }`}
+            />
+          </button>
+        </div>
       </nav>
 
-      {/* ---------- Mobile / tablet menu ---------- */}
-      {/* grid-rows trick lets the panel animate its height smoothly */}
+      {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`grid bg-[#111827] transition-all duration-300 ease-out motion-reduce:transition-none lg:hidden ${
+        className={`grid transition-all duration-300 ease-out lg:hidden ${
+          isDark ? "bg-[#222629]" : "bg-[#F7F1E7]"
+        } ${
           isOpen
-            ? "grid-rows-[1fr] border-t border-white/5 opacity-100"
+            ? `grid-rows-[1fr] opacity-100 ${
+                isDark
+                  ? "border-t border-white/10"
+                  : "border-t border-[#373067]/10"
+              }`
             : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <ul className="overflow-hidden">
-          {NAV_LINKS.map((link) => {
-            const active = isActive(link);
-            return (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  onClick={() => handleNavigate(link.label)}
-                  aria-current={active ? "page" : undefined}
-                  tabIndex={isOpen ? 0 : -1}
-                  className={`block cursor-pointer border-l-2 px-6 py-3.5 text-base font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3B82F6] ${
-                    active
-                      ? "border-[#3B82F6] bg-[#3B82F6]/10 text-[#3B82F6]"
-                      : "border-transparent text-[#D1D5DB] hover:bg-white/5 hover:text-[#3B82F6]"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            );
-          })}
+          <li>
+            <Link
+              href="/#about"
+              onClick={() => setIsOpen(false)}
+              tabIndex={isOpen ? 0 : -1}
+              className={`block cursor-pointer px-6 py-3.5 text-base font-medium ${
+                isDark ? "text-[#F7F3EA]" : "text-[#373067]"
+              }`}
+            >
+              About
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/#projects"
+              onClick={() => setIsOpen(false)}
+              tabIndex={isOpen ? 0 : -1}
+              className={`block cursor-pointer px-6 py-3.5 text-base font-medium ${
+                isDark ? "text-[#F7F3EA]" : "text-[#373067]"
+              }`}
+            >
+              Projects
+            </Link>
+          </li>
+          <li className="px-6 pt-1 pb-5">
+            <a
+              href="/Pictures/Partho_Mukherjee_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setIsOpen(false)}
+              tabIndex={isOpen ? 0 : -1}
+              className={`inline-flex cursor-pointer rounded-full px-5 py-2.5 text-base font-medium transition-opacity duration-200 hover:opacity-90 ${
+                isDark
+                  ? "bg-[#247DFF] text-white"
+                  : "bg-[#F1C84D] text-[#373067]"
+              }`}
+            >
+              Resume
+            </a>
+          </li>
         </ul>
       </div>
     </header>

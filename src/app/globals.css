@@ -1,2 +1,24 @@
 @import "tailwindcss";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
+:root,
+[data-theme="light"] {
+  --bg: #f7f1e7;
+  --surface: #fffdf8;
+  --text: #373067;
+  --muted: rgba(55, 48, 103, 0.72);
+  --accent: #f1c84d;
+  --accent-text: #373067;
+  --heading-accent: #373067;
+  --border: rgba(55, 48, 103, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg: #222629;
+  --surface: #2b3033;
+  --text: #f7f3ea;
+  --muted: rgba(247, 243, 234, 0.72);
+  --accent: #247dff;
+  --accent-text: #ffffff;
+  --heading-accent: #247dff;
+  --border: rgba(247, 243, 234, 0.14);
+}
