@@ -1,13 +1,8 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import {
-  FiCode,
-  FiDatabase,
-  FiLayout,
-  FiTrendingUp,
-  type IconType,
-} from "react-icons/fi";
+import type { IconType } from "react-icons";
+import { FiCode, FiDatabase, FiLayout, FiTrendingUp } from "react-icons/fi";
 
 type Service = {
   title: string;
